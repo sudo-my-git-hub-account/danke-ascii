@@ -1,0 +1,12 @@
+{
+  "name": "danke-server",
+  "version": "1.0.0",
+  "description": "Ein bunter ASCII Art Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
