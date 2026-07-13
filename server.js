@@ -27,7 +27,13 @@ const dankeArt = `
 const colors = [31, 32, 33, 34, 35, 36, 37];
 
 const server = http.createServer((req, res) => {
-    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+	res.writeHead(200, { 
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        'Connection': 'keep-alive',
+        'Content-Encoding': 'identity', // WICHTIG: Verhindert, dass Render den Stream mit Gzip puffert
+        'X-Accel-Buffering': 'no'        // Deaktiviert die Pufferung in vorgestellten Proxy-Servern
+    });
 
     let i = 0;
     res.write('\x1b[?25l'); 
